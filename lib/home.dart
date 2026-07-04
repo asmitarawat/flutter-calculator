@@ -11,6 +11,9 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   String display = "0";
+  String firstNumber = "";
+  String operator = "";
+  bool isOperatorPressed = false;
 
   void numberPressed(String number) {
     setState(() {
@@ -19,6 +22,46 @@ class _HomeState extends State<Home> {
       } else {
         display = display + number;
       }
+    });
+  }
+
+  void operatorPressed(String op) {
+    if (isOperatorPressed) {
+      return;
+    }
+    setState(() {
+      firstNumber = display;
+      operator = op;
+      display = "0";
+      isOperatorPressed = true;
+    });
+  }
+
+  void calculate() {
+    double num1 = double.parse(firstNumber);
+    double num2 = double.parse(display);
+
+    double result = 0;
+
+    if (operator == "+") {
+      result = num1 + num2;
+    } else if (operator == "-") {
+      result = num1 - num2;
+    } else if (operator == "*") {
+      result = num1 * num2;
+    } else if (operator == "/") {
+      result = num1 / num2;
+    }
+
+    setState(() {
+      if (result % 1 == 0) {
+        display = result.toInt().toString();
+      } else {
+        display = result.toString();
+      }
+      firstNumber = "";
+      operator = "";
+      isOperatorPressed = false;
     });
   }
 
@@ -80,7 +123,12 @@ class _HomeState extends State<Home> {
                   },
                   text: ('9'),
                 ),
-                StyledButton(onPressed: () {}, text: ('+')),
+                StyledButton(
+                  onPressed: () {
+                    operatorPressed("+");
+                  },
+                  text: ('+'),
+                ),
               ],
             ),
             SizedBox(height: 20),
@@ -105,7 +153,12 @@ class _HomeState extends State<Home> {
                   },
                   text: ('6'),
                 ),
-                StyledButton(onPressed: () {}, text: ('-')),
+                StyledButton(
+                  onPressed: () {
+                    operatorPressed("-");
+                  },
+                  text: ('-'),
+                ),
               ],
             ),
             SizedBox(height: 20),
@@ -130,7 +183,12 @@ class _HomeState extends State<Home> {
                   },
                   text: ('3'),
                 ),
-                StyledButton(onPressed: () {}, text: ('*')),
+                StyledButton(
+                  onPressed: () {
+                    operatorPressed("*");
+                  },
+                  text: ('*'),
+                ),
               ],
             ),
             SizedBox(height: 20),
@@ -151,8 +209,18 @@ class _HomeState extends State<Home> {
                   },
                   text: ('0'),
                 ),
-                StyledButton(onPressed: () {}, text: ('=')),
-                StyledButton(onPressed: () {}, text: ('/')),
+                StyledButton(
+                  onPressed: () {
+                    calculate();
+                  },
+                  text: ('='),
+                ),
+                StyledButton(
+                  onPressed: () {
+                    operatorPressed("/");
+                  },
+                  text: ('/'),
+                ),
               ],
             ),
             SizedBox(height: 20),
